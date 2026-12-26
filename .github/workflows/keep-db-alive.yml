@@ -1,0 +1,14 @@
+name: Keep Supabase DB Alive
+
+on:
+  schedule:
+    - cron: "0 6 */2 * *"
+  workflow_dispatch:
+
+jobs:
+  ping-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping database health endpoint
+        run: |
+          curl -fsS "${{ secrets.BACKEND_URL }}/api/health/db"

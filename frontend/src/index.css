@@ -1,0 +1,26 @@
+@import "./styles/tokens.css";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: var(--erp-font);
+  line-height: 1.5;
+  color-scheme: light;
+  color: var(--erp-text);
+  background-color: var(--erp-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--erp-bg);
+  color: var(--erp-text);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}

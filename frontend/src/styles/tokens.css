@@ -1,0 +1,79 @@
+/*
+ * RRS Intl School ERP — design tokens.
+ * Built on the school's existing brand colors (--primary-color / --secondary-color
+ * from src/index.css, the same orange/peach used by the legacy Button/Input/DataTable
+ * components) rather than a separate palette — one consistent brand across old and
+ * new screens. This file just extends that brand into a fuller scale + a modern
+ * SaaS-dashboard layer (neutrals, status colors, elevation, radii) for the ERP screens.
+ */
+:root {
+  /* Primary — Deep Navy (classic academic) */
+  --erp-primary-700: #0a1f42;
+  --erp-primary-600: #0f2d5c;
+  --erp-primary-500: #1a427f;
+  --erp-primary-100: #e2e8f5;
+  --erp-primary-50: #f1f5fb;
+
+  /* Secondary — Warm Gold (from Paathshala logo gold trim) */
+  --erp-secondary-700: #92400e;
+  --erp-secondary-600: #d97706;
+  --erp-secondary-100: #fef3c7;
+  --erp-secondary-50: #fffbeb;
+
+  /* Neutral base — light, generous whitespace, brand color used as an accent only */
+  --erp-bg: #f7f7f8;
+  --erp-surface: #ffffff;
+  --erp-border: #e7e7ea;
+  --erp-text: #17181c;
+  --erp-text-muted: #6b6f76;
+  --erp-text-inverse: #ffffff;
+
+  /* Status */
+  --erp-success: #1e7f4c;
+  --erp-success-bg: #e6f4ec;
+  --erp-danger: #e74c3c;
+  --erp-danger-bg: #fdecea;
+  --erp-warning: #b8790b;
+  --erp-warning-bg: #fdf1de;
+  --erp-info: #2563ac;
+  --erp-info-bg: #e8f0fa;
+
+  /* Shape & elevation — larger radii, soft shadows (2026 dashboard norm) */
+  --erp-radius-sm: 8px;
+  --erp-radius-md: 12px;
+  --erp-radius-lg: 18px;
+  --erp-shadow-sm: 0 1px 2px rgba(23, 24, 28, 0.05), 0 1px 1px rgba(23, 24, 28, 0.03);
+  --erp-shadow-md: 0 6px 16px rgba(23, 24, 28, 0.08), 0 2px 4px rgba(23, 24, 28, 0.05);
+  --erp-shadow-lg: 0 16px 40px rgba(23, 24, 28, 0.16);
+
+  /* Type */
+  --erp-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Motion */
+  --erp-transition-fast: 120ms ease;
+  --erp-transition: 200ms ease;
+
+  /* Light mode only, by design — no dark-mode variant */
+  color-scheme: light;
+}
+
+/*
+ * Responsive helpers for layouts set with inline grid styles (media queries can't reach
+ * inline styles, hence !important). Desktop is untouched.
+ *   erp-stack-sm  — collapse to one column on phones
+ *   erp-two-up-sm — two equal columns on phones (stat cards, small tiles)
+ */
+@media (max-width: 640px) {
+  .erp-stack-sm {
+    grid-template-columns: 1fr !important;
+  }
+
+  .erp-stack-sm > * {
+    grid-column: auto !important;
+  }
+
+  .erp-two-up-sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem !important;
+  }
+}

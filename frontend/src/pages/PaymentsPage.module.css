@@ -1,0 +1,128 @@
+.receiptBox {
+  border: 1.5px solid var(--erp-primary-600);
+  border-radius: var(--erp-radius-md);
+  background: #ffffff;
+  overflow: hidden;
+  color: #17181c;
+}
+
+.receiptHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--erp-primary-600);
+  color: #ffffff;
+}
+
+.receiptLogo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.receiptTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.receiptAddress {
+  font-size: 0.8rem;
+  opacity: 0.92;
+  margin-top: 2px;
+}
+
+.receiptContacts {
+  font-size: 0.76rem;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.receiptSubBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 1.25rem;
+  background: var(--erp-secondary-100);
+  color: var(--erp-secondary-700);
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--erp-border);
+}
+
+.receiptBody {
+  padding: 1.1rem 1.25rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.receiptGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1.25rem;
+  font-size: 0.88rem;
+}
+
+.receiptFieldLabel {
+  color: var(--erp-text-muted);
+  font-size: 0.75rem;
+  display: block;
+}
+
+.receiptFieldVal {
+  font-weight: 600;
+  color: #17181c;
+}
+
+.receiptAmountBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border-radius: var(--erp-radius-sm);
+  background: var(--erp-primary-50);
+  border: 1px solid var(--erp-primary-100);
+}
+
+.receiptAmountLabel {
+  font-weight: 700;
+  color: var(--erp-primary-700);
+  font-size: 0.92rem;
+}
+
+.receiptAmountVal {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--erp-primary-700);
+}
+
+.receiptFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--erp-border);
+  font-size: 0.78rem;
+  color: var(--erp-text-muted);
+}
+
+.signatureLine {
+  border-top: 1px solid #6b6f76;
+  padding-top: 0.25rem;
+  min-width: 140px;
+  text-align: center;
+  font-weight: 600;
+  color: #17181c;
+}
+
+.receiptActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
