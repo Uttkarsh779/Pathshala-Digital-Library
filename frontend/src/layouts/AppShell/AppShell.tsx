@@ -98,7 +98,9 @@ const AppShell = ({ children }: { children: ReactNode }) => {
             <div className={styles.avatar}>{initials}</div>
             <div className={styles.userText}>
               <div className={styles.userName}>{user?.full_name || "Admin"}</div>
-              <div className={styles.userRole}>@{user?.username || "admin"}</div>
+              <div className={styles.userRole} title={user?.username || "admin"}>
+                {user?.username?.includes("@") ? user.username : `@${user?.username || "admin"}`}
+              </div>
             </div>
             <button
               type="button"

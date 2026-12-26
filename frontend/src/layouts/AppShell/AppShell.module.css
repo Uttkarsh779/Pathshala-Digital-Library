@@ -282,7 +282,9 @@
 .userRole {
   font-size: 0.72rem;
   color: var(--erp-text-muted, #64748b);
-  text-transform: capitalize;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .main {
