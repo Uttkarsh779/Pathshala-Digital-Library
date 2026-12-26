@@ -84,7 +84,11 @@ const SeatsPage = () => {
       ) : (
         <Card>
           <div className={styles.toolbar}>
-            <div className={styles.shiftTabs}>
+            <div
+              className={`${styles.shiftTabs} ${
+                shifts.length % 2 === 1 ? styles.shiftTabsEvenTotal : ""
+              }`}
+            >
               <Button
                 size="sm"
                 variant={selectedShift === "all" ? "primary" : "outline"}

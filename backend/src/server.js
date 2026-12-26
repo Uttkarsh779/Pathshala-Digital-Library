@@ -52,9 +52,21 @@ app.use("/api/enquiries", enquiriesRoutes);
 app.use("/api/settings", settingsRoutes);
 
 app.use((err, req, res, _next) => {
-  console.error(err);
-  res.status(err.status || 500).json({
-    message: err.message || "Internal server error",
+  const status = err.status || 500;
+  const isDbOrNetworkError =
+    status >= 500 ||
+    err.code === "ENOTFOUND" ||
+    err.code === "ECONNREFUSED" ||
+    err.code === "ETIMEDOUT" ||
+    err.code === "28P01" ||
+    /postgres|supabase|neon|pooler|connect/i.test(err.message || "");
+
+  console.error(`[${req.method} ${req.originalUrl}]`, err.code || status, isDbOrNetworkError ? "Database/Server error" : err.message);
+
+  res.status(isDbOrNetworkError && status < 500 ? 503 : status).json({
+    message: isDbOrNetworkError
+      ? "Service is temporarily unavailable. Please try again in a moment."
+      : err.message || "Request failed",
   });
 });
 
