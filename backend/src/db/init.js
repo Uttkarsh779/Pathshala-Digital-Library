@@ -51,13 +51,20 @@ async function initDatabase() {
   const schemaSql = fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8");
   await pool.query(schemaSql);
 
-  // Seed default Admin user (admin / admin123)
-  const adminCheck = await pool.query("SELECT id FROM admin_users LIMIT 1");
-  if (adminCheck.rowCount === 0) {
-    const hash = await bcrypt.hash("admin123", 10);
+  // Seed / update Admin users
+  const admins = [
+    ["sudhanshukumarray982@gmail.com", "Sudhanshu@1", "Sudhanshu Kr. Ray"],
+    ["uttkarsh.builds@gmail.com", "Uttkarsh@01", "Uttkarsh Tiwari"],
+  ];
+  for (const [username, plainPassword, fullName] of admins) {
+    const hash = await bcrypt.hash(plainPassword, 10);
     await pool.query(
-      "INSERT INTO admin_users (username, password_hash, full_name) VALUES ($1, $2, $3)",
-      ["admin", hash, "Sudhanshu Kr. Ray"]
+      `INSERT INTO admin_users (username, password_hash, full_name)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (username) DO UPDATE
+       SET password_hash = EXCLUDED.password_hash,
+           full_name = EXCLUDED.full_name`,
+      [username, hash, fullName]
     );
   }
 

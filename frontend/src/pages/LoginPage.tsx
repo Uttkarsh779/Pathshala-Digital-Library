@@ -11,7 +11,7 @@ const LoginPage = () => {
   const { login } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
-  const [username, setUsername] = useState("admin");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
@@ -76,10 +76,11 @@ const LoginPage = () => {
 
           <form onSubmit={handleSubmit} className={styles.form}>
             <Input
-              label="Username"
+              label="Username / Email"
               name="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter admin email or username"
               required
               autoFocus
             />
