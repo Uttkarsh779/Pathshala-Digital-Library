@@ -222,6 +222,26 @@
   min-width: 0;
 }
 
+.logoutIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--erp-radius-sm, 0.5rem);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--erp-text-muted, #64748b);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--erp-transition-fast), color var(--erp-transition-fast);
+}
+
+.logoutIconBtn:hover {
+  background: var(--erp-danger-bg, #fef2f2);
+  color: var(--erp-danger, #b91c1c);
+}
+
 .userChevron {
   flex-shrink: 0;
   color: var(--erp-text-muted, #64748b);

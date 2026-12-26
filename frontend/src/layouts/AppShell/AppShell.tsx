@@ -80,22 +80,21 @@ const AppShell = ({ children }: { children: ReactNode }) => {
         </nav>
 
         <div className={styles.footer}>
-          <div className={styles.footerActions}>
-            <button
-              type="button"
-              className={`${styles.footerLink} ${styles.footerLinkDanger}`}
-              onClick={handleLogout}
-            >
-              <Icon name="logout" size={18} />
-              <span>Sign out</span>
-            </button>
-          </div>
           <div className={styles.userCard}>
             <div className={styles.avatar}>{initials}</div>
             <div className={styles.userText}>
               <div className={styles.userName}>{user?.full_name || "Admin"}</div>
               <div className={styles.userRole}>@{user?.username || "admin"}</div>
             </div>
+            <button
+              type="button"
+              className={styles.logoutIconBtn}
+              onClick={handleLogout}
+              title="Sign out"
+              aria-label="Sign out"
+            >
+              <Icon name="logout" size={18} />
+            </button>
           </div>
         </div>
       </aside>

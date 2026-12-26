@@ -7,21 +7,21 @@
  * SaaS-dashboard layer (neutrals, status colors, elevation, radii) for the ERP screens.
  */
 :root {
-  /* Primary — Deep Navy (classic academic) */
-  --erp-primary-700: #0a1f42;
-  --erp-primary-600: #0f2d5c;
-  --erp-primary-500: #1a427f;
-  --erp-primary-100: #e2e8f5;
-  --erp-primary-50: #f1f5fb;
+  /* Primary — Midnight Indigo (premium executive palette) */
+  --erp-primary-700: #1e1b4b;
+  --erp-primary-600: #312e81;
+  --erp-primary-500: #4338ca;
+  --erp-primary-100: #e0e7ff;
+  --erp-primary-50: #eef2ff;
 
-  /* Secondary — Warm Gold (from Paathshala logo gold trim) */
+  /* Secondary — Warm Champagne Gold (from Paathshala logo trim) */
   --erp-secondary-700: #92400e;
-  --erp-secondary-600: #d97706;
+  --erp-secondary-600: #b45309;
   --erp-secondary-100: #fef3c7;
   --erp-secondary-50: #fffbeb;
 
-  /* Neutral base — light, generous whitespace, brand color used as an accent only */
-  --erp-bg: #f7f7f8;
+  /* Neutral base — crisp editorial off-white */
+  --erp-bg: #f8fafc;
   --erp-surface: #ffffff;
   --erp-border: #e7e7ea;
   --erp-text: #17181c;
