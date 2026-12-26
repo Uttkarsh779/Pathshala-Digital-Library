@@ -593,7 +593,7 @@ const PaymentsPage = () => {
         title="Quick Collect — Active Students (Sorted by Due Date)"
         subtitle="Search by seat no, name, or mobile and collect fee in 1 click"
         action={
-          <div style={{ minWidth: "240px" }}>
+          <div style={{ width: "100%", maxWidth: "260px" }}>
             <Input
               placeholder="Search seat, name, mobile..."
               value={dueSearch}

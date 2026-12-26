@@ -309,7 +309,7 @@
 .menuButton {
   background: transparent;
   border: none;
-  color: #0f2a47;
+  color: var(--erp-text, #18181b);
   cursor: pointer;
   padding: 0.4rem;
   display: flex;
@@ -319,32 +319,37 @@
   transition: background 0.15s ease;
 }
 .menuButton:active {
-  background: #f1f5f9;
+  background: var(--erp-primary-50, #f4f4f5);
 }
 
 .mobileBrand {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  min-width: 0;
 }
 
 .mobileCrest {
   width: 2rem;
   height: 2rem;
   border-radius: 0.45rem;
-  background: #0f2a47;
-  color: #ffffff;
+  background: var(--erp-primary-600, #18181b);
+  color: var(--erp-text-inverse, #ffffff);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
   font-size: 0.7rem;
+  flex-shrink: 0;
 }
 
 .mobileBrandText {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #0f2a47;
+  color: var(--erp-text, #18181b);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mobileAvatarBtn {

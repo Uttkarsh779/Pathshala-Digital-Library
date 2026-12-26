@@ -122,7 +122,37 @@
 
 .receiptActions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.5rem;
   margin-top: 1rem;
+}
+
+@media (max-width: 540px) {
+  .receiptHeader {
+    flex-direction: column;
+    text-align: center;
+    padding: 0.85rem 1rem;
+  }
+
+  .receiptSubBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.55rem 1rem;
+  }
+
+  .receiptBody {
+    padding: 0.9rem 1rem;
+  }
+
+  .receiptGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .receiptFooter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
 }

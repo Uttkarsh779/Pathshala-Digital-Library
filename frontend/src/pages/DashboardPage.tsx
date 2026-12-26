@@ -101,7 +101,7 @@ const DashboardPage = () => {
         title="Dashboard"
         subtitle={`${settings?.library_name || "The Paathshala Digital Library"} • Director: ${settings?.director_name || "Sudhanshu Kr. Ray"} • Manager: ${settings?.manager_name || "Chandrabhushan Dubey"}`}
         actions={
-          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+          <>
             <Button
               variant="outline"
               icon={<Icon name="plus" size={16} />}
@@ -115,7 +115,7 @@ const DashboardPage = () => {
             >
               New Admission
             </Button>
-          </div>
+          </>
         }
       />
 

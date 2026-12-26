@@ -10,6 +10,24 @@
   }
 }
 
+@media (max-width: 640px) {
+  .statsGrid {
+    gap: 0.65rem;
+  }
+
+  .barChart {
+    gap: 0.35rem;
+  }
+
+  .bar {
+    width: 9px;
+  }
+
+  .barsWrap {
+    gap: 2px;
+  }
+}
+
 .chartsRow {
   display: grid;
   grid-template-columns: 1.6fr 1fr;

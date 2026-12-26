@@ -321,7 +321,7 @@ const SettingsPage = () => {
       <Card title="Expense Categories">
         <form
           onSubmit={handleAddCategory}
-          style={{ display: "flex", gap: "0.75rem", marginBottom: "1rem", alignItems: "end" }}
+          style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginBottom: "1rem", alignItems: "end" }}
         >
           <Input
             label="New Category Name"

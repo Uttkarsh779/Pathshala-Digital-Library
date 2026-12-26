@@ -113,3 +113,11 @@
 .supportLink:hover {
   color: var(--erp-secondary-600);
 }
+
+@media (max-width: 640px) {
+  .supportCorner {
+    position: static;
+    margin-top: 1.25rem;
+    justify-content: center;
+  }
+}
