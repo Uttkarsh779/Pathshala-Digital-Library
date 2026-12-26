@@ -10,24 +10,6 @@
   }
 }
 
-@media (max-width: 640px) {
-  .statsGrid {
-    gap: 0.65rem;
-  }
-
-  .barChart {
-    gap: 0.35rem;
-  }
-
-  .bar {
-    width: 9px;
-  }
-
-  .barsWrap {
-    gap: 2px;
-  }
-}
-
 .chartsRow {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
@@ -119,6 +101,11 @@
   font-weight: 600;
   color: var(--erp-text-muted);
   padding-bottom: 0.35rem;
+  white-space: nowrap;
+  height: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .progressList {
@@ -155,4 +142,27 @@
 
 .progressFillGold {
   background: var(--erp-secondary-600);
+}
+
+@media (max-width: 640px) {
+  .statsGrid {
+    gap: 0.65rem;
+  }
+
+  .barChart {
+    gap: 0.35rem;
+  }
+
+  .bar {
+    width: 5px;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .barsWrap {
+    gap: 3px;
+  }
+
+  .barLabel {
+    font-size: 0.62rem;
+  }
 }
