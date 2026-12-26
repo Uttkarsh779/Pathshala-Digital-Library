@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { NavLink, Link, useLocation, useNavigate } from "react-router-dom";
 import { Icon } from "../../components/ui";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import logoImg from "../../assets/logo.jpg";
 import styles from "./AppShell.module.css";
 
@@ -25,6 +26,7 @@ const NAV_ITEMS: NavItem[] = [
 
 const AppShell = ({ children }: { children: ReactNode }) => {
   const { user, settings, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -80,6 +82,18 @@ const AppShell = ({ children }: { children: ReactNode }) => {
         </nav>
 
         <div className={styles.footer}>
+          <div className={styles.footerActions}>
+            <button
+              type="button"
+              className={`${styles.footerLink} ${styles.footerLinkDanger}`}
+              onClick={handleLogout}
+              title="Sign out"
+              aria-label="Sign out"
+              style={{ justifyContent: "center" }}
+            >
+              <Icon name="logout" size={18} />
+            </button>
+          </div>
           <div className={styles.userCard}>
             <div className={styles.avatar}>{initials}</div>
             <div className={styles.userText}>
@@ -88,12 +102,28 @@ const AppShell = ({ children }: { children: ReactNode }) => {
             </div>
             <button
               type="button"
-              className={styles.logoutIconBtn}
-              onClick={handleLogout}
-              title="Sign out"
-              aria-label="Sign out"
+              className={styles.themeIconBtn}
+              onClick={toggleTheme}
+              title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
+              aria-label={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
             >
-              <Icon name="logout" size={18} />
+              {theme === "light" ? (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              ) : (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+              )}
             </button>
           </div>
         </div>

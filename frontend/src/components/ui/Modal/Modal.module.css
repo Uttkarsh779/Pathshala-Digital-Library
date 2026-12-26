@@ -2,6 +2,8 @@
   position: fixed;
   inset: 0;
   background: rgba(23, 24, 28, 0.45);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   display: flex;
   align-items: flex-start;
   justify-content: center;

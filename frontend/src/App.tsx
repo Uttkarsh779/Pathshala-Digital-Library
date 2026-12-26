@@ -4,6 +4,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Spinner } from "./components/ui";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { ThemeProvider, useTheme } from "./context/ThemeContext";
 import AppShell from "./layouts/AppShell/AppShell";
 import DashboardPage from "./pages/DashboardPage";
 import EnquiriesPage from "./pages/EnquiriesPage";
@@ -98,12 +99,21 @@ const AppRoutes = () => {
   );
 };
 
-const App = () => (
-  <BrowserRouter>
+const AppWithTheme = () => {
+  const { theme } = useTheme();
+  return (
     <AuthProvider>
       <AppRoutes />
-      <ToastContainer position="top-right" autoClose={3000} />
+      <ToastContainer position="top-right" autoClose={3000} theme={theme} />
     </AuthProvider>
+  );
+};
+
+const App = () => (
+  <BrowserRouter>
+    <ThemeProvider>
+      <AppWithTheme />
+    </ThemeProvider>
   </BrowserRouter>
 );
 

@@ -63,9 +63,15 @@
 }
 
 .seatVacant {
-  border-color: #86efac;
-  background: #f0fdf4;
-  color: #166534;
+  border-color: #34d399;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+:global(:root[data-theme="dark"]) .seatVacant {
+  border-color: #059669;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
 }
 
 .seatOccupied {

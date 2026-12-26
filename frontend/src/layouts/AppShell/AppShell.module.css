@@ -135,12 +135,12 @@
 
 .navLinkActive {
   background: var(--erp-primary-600, #0f2a47);
-  color: #ffffff;
+  color: var(--erp-text-inverse, #ffffff);
 }
 
 .navLinkActive:hover {
   background: var(--erp-primary-700, #1e4976);
-  color: #ffffff;
+  color: var(--erp-text-inverse, #ffffff);
 }
 
 .footer {
@@ -222,12 +222,13 @@
   min-width: 0;
 }
 
+.themeIconBtn,
 .logoutIconBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--erp-radius-sm, 0.5rem);
   border: 1px solid transparent;
   background: transparent;
@@ -235,6 +236,11 @@
   cursor: pointer;
   flex-shrink: 0;
   transition: background var(--erp-transition-fast), color var(--erp-transition-fast);
+}
+
+.themeIconBtn:hover {
+  background: var(--erp-primary-50, #f4f4f5);
+  color: var(--erp-text, #18181b);
 }
 
 .logoutIconBtn:hover {
