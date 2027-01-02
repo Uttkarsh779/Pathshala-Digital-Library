@@ -10,5 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping backend health endpoint
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL }}
         run: |
-          curl -fsS "${{ secrets.BACKEND_URL }}/api/health"
+          if [ -z "$BACKEND_URL" ]; then
+            echo "ERROR: BACKEND_URL repository secret is not set."
+            exit 1
+          fi
+          URL="${BACKEND_URL%/}"
+          curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors --max-time 60 "$URL/api/health"
