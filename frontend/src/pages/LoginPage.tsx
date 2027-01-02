@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { warmUpBackend } from "../api/client";
 import { Button, Card, Input, Modal } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
@@ -15,6 +16,10 @@ const LoginPage = () => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
+
+  useEffect(() => {
+    warmUpBackend();
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

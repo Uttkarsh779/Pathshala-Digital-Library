@@ -14,6 +14,12 @@ export function clearToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export function warmUpBackend() {
+  fetch(`${API_BASE}/health`, { method: "GET" }).catch(() => {});
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getToken();
   const headers: Record<string, string> = {
@@ -24,10 +30,31 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    headers,
-  });
+  const maxAttempts = path.startsWith("/auth/") ? 4 : 2;
+  let res: Response | null = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      res = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers,
+      });
+      if (res.status !== 502 && res.status !== 503 && res.status !== 504) {
+        break;
+      }
+    } catch (err) {
+      if (attempt === maxAttempts) {
+        throw new Error("Server is waking up. Please try again in a few seconds.");
+      }
+    }
+    if (attempt < maxAttempts) {
+      await sleep(attempt * 3000);
+    }
+  }
+
+  if (!res) {
+    throw new Error("Server is waking up. Please try again in a few seconds.");
+  }
 
   if (res.status === 401 && !path.startsWith("/auth/login")) {
     clearToken();
